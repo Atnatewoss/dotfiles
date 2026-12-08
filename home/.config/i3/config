@@ -91,3 +91,5 @@ exec --no-startup-id nm-applet
 
 # Bar is drawn by polybar (~/.config/polybar/config) because i3bar cannot take a margin.
 
+
+# dotfiles are symlinked into ~/dotfiles; edits here are committed automatically
