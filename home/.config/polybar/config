@@ -1,4 +1,4 @@
-; polybar — replaces i3bar. Started from ~/.config/i3/config.
+; polybar - replaces i3bar. Started from ~/.config/i3/config.
 ; polybar 3.7 token names.
 
 [colors]
