@@ -1,0 +1,93 @@
+# i3 session. Cinnamon remains the default login session and is untouched.
+# Auto-tiling: every new window splits the focused one, no dragging needed.
+
+set $mod Mod4
+font pango:monospace 10
+
+# --- tiling with visible screen edges ---
+# outer = margin between windows and the screen border, applied to every output.
+# smart_gaps is deliberately off so the edge stays visible even with one window.
+gaps outer 14
+gaps inner 6
+floating_modifier $mod
+
+# --- default window rules ---
+# dialogs/prompts float instead of stealing half the screen
+for_window [window_type="dialog"] floating enable
+for_window [window_type="menu"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [class="(?i)pinentry|polkit|gnome-keyring|nm-connection-editor|mintupdate|lightdm"] floating enable
+
+# --- launch / session ---
+bindsym $mod+Return exec gnome-terminal
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec i3-msg exit
+
+# --- screenshots ---
+bindsym Print exec --no-startup-id gnome-screenshot -i
+bindsym $mod+Shift+s exec --no-startup-id gnome-screenshot -a -c
+# searchable keybinding list
+bindsym $mod+Shift+h exec --no-startup-id ~/.config/i3/show-keys.sh
+
+# --- focus ---
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# --- move / split ---
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# --- workspaces ---
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+# send the whole workspace to the monitor on the right (docked)
+bindsym $mod+Shift+period move workspace to output right
+
+# --- laptop keys ---
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+bindsym $mod+Shift+x exec i3lock -c 111111
+
+# --- session startup ---
+exec --no-startup-id xsetroot -solid "#1a1a1a"
+exec --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/dev-02-1080.png
+exec --no-startup-id ~/.config/i3/touchpad.sh
+exec_always --no-startup-id sh -c 'pkill -x polybar; polybar -q main'
+exec --no-startup-id nm-applet
+
+# Bar is drawn by polybar (~/.config/polybar/config) because i3bar cannot take a margin.
+
