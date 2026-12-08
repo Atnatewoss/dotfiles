@@ -103,3 +103,5 @@ format-full =   <label-full>
 label-discharging = %percentage%%
 label-charging = %percentage%%
 label-full = full
+
+; spacing values: bare numbers scale 8x, use the px suffix for exact pixels
