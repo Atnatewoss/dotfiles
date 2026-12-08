@@ -20,16 +20,14 @@ Keep a backup of a machine's own configs before copying over them.
 
 ## Sync
 
-There is no background daemon and no timer. Commits happen when you ask for
-them, the same way stow, yadm and a plain worktree repo work:
+There is no background daemon and no timer. After you copy a changed config
+into `home/`, commit and push it yourself:
 
 ```sh
-./sync.sh            # commit and push whatever changed
+git add -A
+git commit -m "chore(sync): update dotfiles"
+git push
 ```
-
-It stages everything under `home/`, commits only if there is a diff, and pushes
-only if the branch is ahead of the remote. Run it after you copy a changed
-config into `home/`.
 
 Commits use conventional prefixes: `feat`, `fix`, `chore`.
 
