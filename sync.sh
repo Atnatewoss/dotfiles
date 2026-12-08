@@ -1,6 +1,5 @@
 #!/bin/sh
-# Commit and push whatever changed through the symlinks.
-# Runs from a systemd user timer every 10 minutes, or by hand.
+# Commit and push whatever changed in home/.
 set -e
 cd "$(dirname "$0")"
 

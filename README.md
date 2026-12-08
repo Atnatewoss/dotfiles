@@ -37,5 +37,6 @@ Commits use conventional prefixes: `feat`, `fix`, `chore`.
 
 - `~/.config/i3/config`, `touchpad.sh`, `show-keys.sh`
 - `~/.config/polybar/config`
+- `~/.config/nvim/`
 - `~/.zshrc`, `~/.zshenv`, `~/.bashrc`
 - `~/Pictures/Wallpapers/dev-02-1080.png`
