@@ -64,3 +64,5 @@ export PATH="/home/atnatewos/.local/bin:$PATH"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# configs are symlinked into ~/dotfiles (see ~/dotfiles/README.md)
