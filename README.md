@@ -5,35 +5,31 @@ i3 is a second session picked at the login screen.
 
 ## How it works
 
-`home/` mirrors `$HOME`. The files live in this repo, and the paths in `$HOME`
-are symlinks pointing here:
-
-```
-~/.config/i3/config  ->  ~/dotfiles/home/.config/i3/config
-```
-
-So there is one real file. Edit the config through either path and the repo
-sees it immediately.
+`home/` mirrors `$HOME`. Files are copies, not symlinks. This repo is a backup;
+the live files are the ones in `$HOME`. When you change a config, copy it here
+and push.
 
 ## Setup on a fresh machine
 
 ```sh
 git clone git@github.com:Atnatewoss/dotfiles.git ~/dotfiles
-~/dotfiles/link.sh
+cp -a ~/dotfiles/home/. ~/
 ```
 
-`link.sh` replaces any existing file at each target path with a symlink.
-Keep a backup of a machine's own configs before running it there.
+Keep a backup of a machine's own configs before copying over them.
 
 ## Sync
 
-`./sync.sh` commits and pushes whatever changed. A systemd user timer runs it
-every 10 minutes:
+There is no background daemon and no timer. Commits happen when you ask for
+them, the same way stow, yadm and a plain worktree repo work:
 
 ```sh
-systemctl --user status dotfiles-sync.timer
-./sync.sh            # run it now
+./sync.sh            # commit and push whatever changed
 ```
+
+It stages everything under `home/`, commits only if there is a diff, and pushes
+only if the branch is ahead of the remote. Run it after you copy a changed
+config into `home/`.
 
 Commits use conventional prefixes: `feat`, `fix`, `chore`.
 
@@ -43,11 +39,3 @@ Commits use conventional prefixes: `feat`, `fix`, `chore`.
 - `~/.config/polybar/config`
 - `~/.zshrc`, `~/.zshenv`, `~/.bashrc`
 - `~/Pictures/Wallpapers/dev-02-1080.png`
-
-To add a path, add it to the list in `link.sh` and run the script again.
-
-## Unlink
-
-```sh
-rm ~/.config/i3/config   # removes the link, not the file in the repo
-```
