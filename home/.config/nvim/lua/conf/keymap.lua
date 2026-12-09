@@ -36,13 +36,15 @@ keymap("n", "<C-Down>", ":resize -1<CR>", opts)
 keymap("n", "<C-Left>", ":vertical resize -1<CR>", opts)
 keymap("n", "<C-Right>", ":vertical resize +1<CR>", opts)
 
--- Line start/end (his style) + buffer nav with Shift+arrows
+-- Line start/end
 keymap("n", "<S-h>", "^", opts)
 keymap("n", "<S-l>", "$", opts)
 keymap("v", "<S-h>", "^", opts)
 keymap("v", "<S-l>", "$", opts)
-keymap("n", "<S-Left>", ":bprevious<CR>", opts)
-keymap("n", "<S-Right>", ":bnext<CR>", opts)
+keymap("n", "<S-Left>", "^", opts)
+keymap("n", "<S-Right>", "$", opts)
+keymap("v", "<S-Left>", "^", opts)
+keymap("v", "<S-Right>", "$", opts)
 
 -- Insert --
 -- Press jk fast to enter
