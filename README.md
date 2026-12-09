@@ -18,19 +18,6 @@ cp -a ~/dotfiles/home/. ~/
 
 Keep a backup of a machine's own configs before copying over them.
 
-## Sync
-
-There is no background daemon and no timer. After you copy a changed config
-into `home/`, commit and push it yourself:
-
-```sh
-git add -A
-git commit -m "chore(sync): update dotfiles"
-git push
-```
-
-Commits use conventional prefixes: `feat`, `fix`, `chore`.
-
 ## Tracked paths
 
 - `~/.config/i3/config`, `touchpad.sh`, `show-keys.sh`
