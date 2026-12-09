@@ -27,6 +27,8 @@ vim.pack.add({
   gh("nvim-telescope/telescope.nvim"),
   -- editing
   gh("windwp/nvim-autopairs"),
+  -- lisp (repl workflow)
+  gh("Olical/conjure"),
   -- tooling
   gh("mason-org/mason.nvim"),
   gh("mason-org/mason-lspconfig.nvim"),
