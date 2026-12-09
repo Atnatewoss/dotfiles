@@ -13,7 +13,7 @@ git clone git@github.com:Atnatewoss/dotfiles.git ~/dotfiles
 cp -a ~/dotfiles/home/. ~/
 ```
 
-Back up any existing configs first — this overwrites files with the same paths.
+Back up any existing configs first - this overwrites files with the same paths.
 
 ## Tracked paths
 
