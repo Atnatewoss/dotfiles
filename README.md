@@ -17,7 +17,7 @@ Back up any existing configs first - this overwrites files with the same paths.
 
 ## Tracked paths
 
-- `~/.config/i3/config`, `touchpad.sh`, `show-keys.sh`
+- `~/.config/i3/config`, `touchpad.sh`, `show-keys.sh`, `scratch.py`
 - `~/.config/polybar/config`
 - `~/.config/nvim/`
 - `~/.config/kitty/` (`kitty.conf`, `current-theme.conf`, `kitty-themes/Hacker_Green.conf`)

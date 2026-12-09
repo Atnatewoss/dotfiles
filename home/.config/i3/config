@@ -50,6 +50,11 @@ bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
 
+# --- hide / show (i3 has no minimize; scratchpad = hide then pop back) ---
+bindsym $mod+minus exec --no-startup-id ~/.config/i3/scratch.py hide
+bindsym $mod+equal exec --no-startup-id ~/.config/i3/scratch.py show
+bindsym $mod+Shift+equal exec --no-startup-id ~/.config/i3/scratch.py showall
+
 # --- workspaces ---
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
