@@ -26,6 +26,7 @@ local options = {
   expandtab = true,
   shiftwidth = 4,
   tabstop = 4,
+  softtabstop = 4,
   cursorline = false,
   number = true,
   relativenumber = false,
